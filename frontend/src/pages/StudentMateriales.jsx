@@ -7,7 +7,9 @@ function StudentMateriales() {
   useEffect(() => {
     const cargarMateriales = async () => {
       try {
-        const res = await api.get("/materiales");
+        const user = JSON.parse(localStorage.getItem("user"));
+
+        const res = await api.get(`/materiales/alumno/${user.id}`);
         setMateriales(res.data.data);
       } catch (error) {
         console.error("Error al cargar materiales:", error);
@@ -41,7 +43,9 @@ function StudentMateriales() {
 
         <div className="card">
           {materiales.length === 0 ? (
-            <p>No hay materiales disponibles.</p>
+            <p>
+              No tienes materiales disponibles. Primero debes inscribirte y confirmar una clase.
+            </p>
           ) : (
             materiales.map((m) => (
               <div

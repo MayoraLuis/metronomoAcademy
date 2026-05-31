@@ -19,7 +19,7 @@ function AdminHorarios() {
       const resClases = await api.get("/admin/clases");
 
       setHorarios(resHorarios.data.data);
-      setClases(resClases.data.data.filter((c) => c.estado === "activa"));
+      setClases(resClases.data.data.filter((c) => c.estado === "activa" || c.estado === "activo"));
     } catch (error) {
       console.error("Error al cargar datos:", error);
     }

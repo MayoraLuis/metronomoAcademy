@@ -6,12 +6,14 @@ const {
   getMateriales,
   createMaterial,
   deleteMaterial,
-  getMaterialesProfesor
+  getMaterialesProfesor,
+  getMaterialesAlumno
 } = require("../controllers/materialController");
 
 router.get("/", getMateriales);
 router.post("/", upload.single("archivo"), createMaterial);
 router.delete("/:id", deleteMaterial);
 router.get("/profesor/:profesorId", getMaterialesProfesor);
+router.get("/alumno/:alumnoId", getMaterialesAlumno);
 
 module.exports = router;

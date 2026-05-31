@@ -90,21 +90,21 @@ const getReservasByUsuario = async (req, res) => {
     const { usuarioId } = req.params;
 
     const [reservas] = await pool.query(
-      `SELECT
-          r.id,
-          r.estado,
-          r.fecha_reserva,
-          c.nombre AS clase,
-          h.fecha,
-          h.hora,
-          u.nombre AS alumno
-       FROM reservas r
-       INNER JOIN clases c ON r.clase_id = c.id
-       INNER JOIN horarios h ON r.horario_id = h.id
-       INNER JOIN usuarios u ON r.usuario_id = u.id
-       WHERE r.usuario_id = ?
-       ORDER BY r.fecha_reserva DESC`,
-      [usuarioId]
+       `SELECT
+      r.id,
+      r.estado,
+      r.fecha_creacion,
+      c.nombre AS clase,
+      h.fecha,
+      h.hora,
+      u.nombre AS alumno
+   FROM reservas r
+   INNER JOIN clases c ON r.clase_id = c.id
+   INNER JOIN horarios h ON r.horario_id = h.id
+   INNER JOIN usuarios u ON r.usuario_id = u.id
+   WHERE r.usuario_id = ?
+   ORDER BY r.fecha_creacion DESC`,
+  [usuarioId]
     );
 
     res.json({

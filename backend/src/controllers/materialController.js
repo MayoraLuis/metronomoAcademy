@@ -9,6 +9,7 @@ const getMateriales = async (req, res) => {
         m.descripcion,
         m.tipo,
         m.enlace,
+        m.archivo,
         m.estado,
         m.fecha_subida,
         c.nombre AS clase,
@@ -84,6 +85,45 @@ const deleteMaterial = async (req, res) => {
   }
 };
 
+const getMaterialesAlumno = async (req, res) => {
+  try {
+    const { alumnoId } = req.params;
+
+    const [materiales] = await pool.query(`
+      SELECT DISTINCT
+        m.id,
+        m.titulo,
+        m.descripcion,
+        m.tipo,
+        m.enlace,
+        m.archivo,
+        m.estado,
+        m.fecha_subida,
+        c.nombre AS clase,
+        p.nombre AS profesor
+      FROM materiales m
+      INNER JOIN clases c ON m.clase_id = c.id
+      INNER JOIN reservas r ON r.clase_id = c.id
+      LEFT JOIN usuarios p ON m.profesor_id = p.id
+      WHERE r.usuario_id = ?
+        AND r.estado = 'confirmada'
+        AND m.estado = 'activo'
+      ORDER BY m.fecha_subida DESC
+    `, [alumnoId]);
+
+    res.json({
+      ok: true,
+      data: materiales
+    });
+  } catch (error) {
+    console.error("Error al obtener materiales del alumno:", error);
+    res.status(500).json({
+      ok: false,
+      message: "Error al obtener materiales del alumno"
+    });
+  }
+};
+
 const getMaterialesProfesor = async (req, res) => {
   try {
     const { profesorId } = req.params;
@@ -115,5 +155,6 @@ module.exports = {
   getMateriales,
   createMaterial,
   deleteMaterial,
-  getMaterialesProfesor
+  getMaterialesProfesor,
+  getMaterialesAlumno
 };
